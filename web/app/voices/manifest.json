@@ -1,0 +1,17 @@
+{
+  "sleep-1": "sleep-1.mp3",
+  "sleep-2": "sleep-2.mp3",
+  "sleep-3": "sleep-3.mp3",
+  "feeding-1": "feeding-1.mp3",
+  "feeding-2": "feeding-2.mp3",
+  "feeding-3": "feeding-3.mp3",
+  "mood-1": "mood-1.mp3",
+  "mood-2": "mood-2.mp3",
+  "mood-3": "mood-3.mp3",
+  "condition-1": "condition-1.mp3",
+  "condition-2": "condition-2.mp3",
+  "review-medicine": "review-medicine.mp3",
+  "review-emergency": "review-emergency.mp3",
+  "review-triage": "review-triage.mp3",
+  "robot-test": "robot-test.mp3"
+}

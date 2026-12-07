@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f2ff" />
+    <title>코코</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script>
+      window.COCO_DEMO_DEFAULT = true;
+      window.COCO_DOWNLOAD_URL = "";
+      window.COCO_ROBOT_URL = "";
+      window.COCO_OAUTH_CLIENT_ID = "";
+      window.process = window.process || { env: { NODE_ENV: "production" } };
+      window.process.env = window.process.env || { NODE_ENV: "production" };
+      window.global = window.global || window;
+    </script>
+    <script>
+      (function () {
+        var clientId = window.COCO_OAUTH_CLIENT_ID || "__OAUTH_CLIENT_ID__";
+        var scopes = "__OAUTH_SCOPES__";
+        var spaceHost = "__SPACE_HOST__";
+        var spaceId = "__SPACE_ID__";
+        if (clientId && clientId.indexOf("__") !== 0) {
+          window.huggingface = window.huggingface || {};
+          window.huggingface.variables = {
+            OAUTH_CLIENT_ID: clientId,
+            OAUTH_SCOPES: scopes && scopes.indexOf("__") !== 0 ? scopes : "openid profile",
+            SPACE_HOST: spaceHost && spaceHost.indexOf("__") !== 0 ? spaceHost : "",
+            SPACE_ID: spaceId && spaceId.indexOf("__") !== 0 ? spaceId : "",
+          };
+        }
+      })();
+    </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@pollen-robotics/reachy-mini-sdk@1.14.0/+esm" />
+    <link rel="stylesheet" href="assets/dispatch.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="app"></div>
+    <script type="module" src="assets/dispatch.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "코코 · 육아 기록과 리치미니",
+  "short_name": "코코",
+  "description": "수면·수유·기저귀 기록과 Reachy Mini 수면 루틴",
+  "lang": "ko",
+  "start_url": "./?demo=1&source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "워치 화면", "url": "./?watch=1", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

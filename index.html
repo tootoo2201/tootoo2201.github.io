@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<base href="web/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COCO · 로봇 수면 케어</title>
+<meta name="description" content="신생아의 수면 상태와 생활 루틴을 모니터링하고, 편안한 수면을 도와주는 로봇 수면 케어 서비스입니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="images/coco-hero.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root { color-scheme: light; --purple: #9356db; --ink: #28273a; --label: #635c72; --muted: #8a8799; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.page { width: min(100%, 1200px); margin: 0 auto; container-type: inline-size; }
+.design { display: block; width: 100%; height: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 보드 이미지의 섹션 제목(BACKGROUND · CONCEPT · FUNCTION)과 같은 위치·크기 */
+.sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 max(10px, 1.53cqw); margin: max(16px, 2cqw) 0 0; padding: 0 max(16px, 7.45cqw); }
+.sec-head .en { font-size: max(18px, 1.88cqw); font-weight: 300; letter-spacing: .1em; color: var(--purple); line-height: 1.2; }
+.sec-head .ko { font-size: max(14px, 1.39cqw); font-weight: 500; color: var(--label); }
+
+.stage { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 48px clamp(32px, 7cqw, 110px); padding: max(32px, 5.5cqw) 16px max(72px, 8cqw); }
+.device { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.cap { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.cap a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.cap a:hover { color: var(--purple); }
+.cap a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+
+/* 휴대폰 틀: 히어로 목업처럼 밝은 테두리 */
+.phone-box { position: relative; }
+.phone { position: absolute; left: 0; top: 0; width: 410px; height: 864px; padding: 10px; border-radius: 58px; background: linear-gradient(160deg, #ffffff, #ecebf5); box-shadow: 0 40px 80px rgba(83, 60, 170, .16), 0 6px 18px rgba(83, 60, 170, .08), inset 0 0 0 1px #e2e0ef; transform-origin: top left; }
+.phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 48px; background: #fff; box-shadow: 0 0 0 1px #e9e7f4; }
+
+/* 워치 틀: 흰 케이스와 줄 */
+.watch { position: relative; width: 300px; height: 350px; margin: 56px 0; padding: 17px; border-radius: 88px; background: linear-gradient(160deg, #ffffff, #ecebf5); box-shadow: 0 30px 60px rgba(83, 60, 170, .18), inset 0 0 0 1px #e2e0ef; }
+.watch::before, .watch::after { content: ""; position: absolute; left: 50%; width: 188px; height: 72px; transform: translateX(-50%); background: linear-gradient(#f4f3fa, #e6e4f1); z-index: -1; }
+.watch::before { top: -56px; border-radius: 30px 30px 10px 10px; }
+.watch::after { bottom: -56px; border-radius: 10px 10px 30px 30px; }
+.watch .crown { position: absolute; right: -9px; top: 120px; width: 11px; height: 56px; border-radius: 6px; background: linear-gradient(90deg, #e6e4f1, #d6d3e8); }
+.watch iframe { display: block; width: 266px; height: 316px; border: 0; border-radius: 74px; background: #1e1c40; }
+@media (max-width: 420px) { .watch { width: 250px; height: 292px; padding: 14px; border-radius: 74px; } .watch iframe { width: 222px; height: 264px; border-radius: 62px; } }
+.try { margin: max(10px, 1.2cqw) 0 0; padding: 0 max(16px, 7.45cqw); font-size: 15px; color: var(--label); }
+.try b { color: var(--purple); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="sr-only">COCO · 로봇 수면 케어</h1>
+
+  <img class="design" src="images/coco-hero.webp" width="1436" height="1890"
+    alt="COCO. 신생아의 수면 상태와 생활 루틴을 모니터링하고, 편안한 수면을 도와주는 로봇 수면 케어 서비스입니다. 밤의 아기 침대 난간에 펭귄 모양 로봇이 앉아 있고, 휴대폰에는 잠든 아기의 모니터링 화면, 워치에는 고열 감지 알림이 떠 있어요.">
+
+  <img class="design" src="images/coco-board.webp" width="1437" height="1890" decoding="async"
+    alt="배경 및 문제 정의, 컨셉, 기능 소개" aria-describedby="board-text">
+  <div class="sr-only" id="board-text">
+    <h2>BACKGROUND 배경 및 문제 정의</h2>
+    <p>2~3시간마다 반복: 깸, 원인 확인, 수유·달래기, 다시 재우기.</p>
+    <h3>신생아 부모들의 Pain Point</h3>
+    <ul>
+      <li>P1 울음의 원인을 알 수 없다: 배고파서 우는 건지, 아픈 건지 모름(생후 19–30일, 블로그). 구별법을 알아도 실제론 구별이 어렵다(100일 전, 유튜브).</li>
+      <li>P2 기억에 의존하는 기록: 깬 시간, 잠든 시간을 분 단위로 작성(1개월, 유튜브). 안고 재우다 보니 수면 시간을 못 재는 경우(3개월, 유튜브).</li>
+      <li>P3 2~3시간마다 깨어남: 2시간마다 수유하느라 계속 선잠을 잔다(생후 47일, 유튜브). 내려놓기만 하면 깨는 일명 ‘등센서’(생후 46일, 유튜브).</li>
+      <li>P4 잠든 사이에도 불안: 울지 않고 깨기도 해서 홈캠을 계속 관찰(생후 31일, 유튜브). 고열이 나서 온 가족이 거실에서 잠듦(생후 66일, 블로그).</li>
+    </ul>
+    <p>생후 1년 미만 신생아는 2~3시간 간격의 수유와 잦은 깸을 반복합니다. 이유를 알 수 없는 울음과 수면 중 상태 변화에 대한 불안 속에서 부모는 밤새 아기를 확인하고, 교대로 돌보는 맞벌이 가정에는 피로와 정보 공백이 함께 쌓입니다.</p>
+    <h2>CONCEPT 컨셉</h2>
+    <ul>
+      <li>분석: 울음을 읽어주는</li>
+      <li>자동 기록: 스스로 기록하는</li>
+      <li>수면 유도: 다시 재워주는</li>
+      <li>모니터링: 대신 지켜보는</li>
+    </ul>
+    <p>밤을 지키는 수면 파트너 로봇. 울음을 읽고, 기록하고, 다시 재우고, 지켜보며 부모가 안심할 수 있는 육아 환경을 만듭니다.</p>
+    <h2>FUNCTION 기능</h2>
+    <ul>
+      <li>정보(SUB): 울음 패턴을 읽어 ‘배고픔일 가능성’ 등 원인 가이드를 부모에게 안내</li>
+      <li>위급 상황 감지(MAIN): 안고 있는 아기의 체온·울음 이상을 감지하면 즉시 긴급 알림</li>
+      <li>아이 놀이(SUB): 깨어 있는 시간에는 동요·이야기로 아기와 함께하는 청각 놀이</li>
+      <li>수면 관리(MAIN): 아기가 뒤척이면 백색소음과 은은한 조명으로 다시 잠들도록 유도</li>
+      <li>자동 기록(MAIN): 수유·수면·깸 시간이 자동으로 쌓여 일별·주별 리포트로 정리</li>
+      <li>커뮤니케이션(SUB): 교대하는 보호자와 기록·알림을 실시간으로 공유</li>
+    </ul>
+  </div>
+
+  <h2 class="sec-head"><span class="en">APP</span><span class="ko">모바일 앱 · 워치 앱</span></h2>
+  <p class="try">휴대폰의 <b>지금 울려보기</b>를 누르면 워치에도 목욕 알림이 떠요. 워치에서 <b>시작했어요</b>를 누르거나 말로 "했어"라고 대답하면 휴대폰 기록과 리치미니에 같이 반영돼요.</p>
+  <div class="stage">
+    <section class="device" aria-label="모바일 앱">
+      <div class="phone-box" id="phoneBox"><div class="phone" id="phone"><iframe id="phoneFrame" title="코코 모바일 앱" allow="microphone; autoplay"></iframe></div></div>
+      <p class="cap">모바일 앱 <a id="openPhone" href="app/index.html" target="_blank" rel="noopener">새 창 ↗</a></p>
+    </section>
+    <section class="device" aria-label="워치 앱">
+      <div class="watch"><span class="crown" aria-hidden="true"></span><iframe id="watchFrame" title="코코 워치 앱" allow="microphone; autoplay"></iframe></div>
+      <p class="cap">워치 앱 <a id="openWatch" href="app/index.html#watch" target="_blank" rel="noopener">새 창 ↗</a></p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  const phone = document.getElementById("phone");
+  const box = document.getElementById("phoneBox");
+  const fit = () => {
+    const k = Math.max(0.6, Math.min(1, (document.documentElement.clientWidth - 32) / 410));
+    phone.style.transform = `scale(${k})`;
+    box.style.width = `${410 * k}px`;
+    box.style.height = `${864 * k}px`;
+  };
+  fit();
+  window.addEventListener("resize", fit);
+
+  // Flutter로 빌드했으면 app/·watch/ 각각, 아직 예전 웹앱 결과물이면 app/ 하나에서 #phone·#watch로 띄워요.
+  const exists = async (path) => {
+    try {
+      return (await fetch(path, { method: "HEAD", cache: "no-store" })).ok;
+    } catch (e) {
+      return false;
+    }
+  };
+  (async () => {
+    const [flutterPhone, flutterWatch] = await Promise.all([exists("app/flutter_bootstrap.js"), exists("watch/flutter_bootstrap.js")]);
+    const phoneSrc = flutterPhone ? "app/index.html?frame=1" : "app/index.html#phone";
+    const watchSrc = flutterWatch ? "watch/index.html" : "app/index.html#watch";
+    document.getElementById("phoneFrame").src = phoneSrc;
+    document.getElementById("watchFrame").src = watchSrc;
+    document.getElementById("openWatch").href = watchSrc;
+  })();
+}
+</script>
+</body>
+</html>
